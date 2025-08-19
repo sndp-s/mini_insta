@@ -1,0 +1,8 @@
+/// Custom exception for registration
+class RegistrationException implements Exception {
+  final String message;
+  RegistrationException(this.message);
+
+  @override
+  String toString() => message;
+}
