@@ -13,43 +13,43 @@ class RegistrationService {
 
   // todo: type annotate them
   Future<void> register({
-    required String username,
     required String email,
     required String password,
-    required File avatarFile,
+    // required String username,
+    // required File avatarFile,
   }) async {
     try {
       // Sign up
       final user = await _authService.signUp(email: email, password: password);
 
-      // Upload avatar
-      final filePath = "${user.id}/avatar.jpg";
-      await Supabase.instance.client.storage
-          .from('avatars')
-          .upload(
-            filePath,
-            avatarFile,
-            fileOptions: const FileOptions(upsert: true),
-          );
+      // // Upload avatar
+      // final filePath = "${user.id}/avatar.jpg";
+      // await Supabase.instance.client.storage
+      //     .from('avatars')
+      //     .upload(
+      //       filePath,
+      //       avatarFile,
+      //       fileOptions: const FileOptions(upsert: true),
+      //     );
 
-      // Get public URL (v2 returns String directly)
-      final publicUrl = Supabase.instance.client.storage
-          .from('avatars')
-          .getPublicUrl(filePath);
+      // // Get public URL (v2 returns String directly)
+      // final publicUrl = Supabase.instance.client.storage
+      //     .from('avatars')
+      //     .getPublicUrl(filePath);
 
-      // Insert into profiles
-      await Supabase.instance.client.from('profiles').insert({
-        'id': user.id,
-        'username': username,
-        'avatar_url': publicUrl,
-      });
-    } on StorageException catch (e) {
-      if (e.statusCode == '403') {
-        throw RegistrationException(
-          "$username is taken, please choose a different username",
-        );
-      }
-      rethrow;
+      // // Insert into profiles
+      // await Supabase.instance.client.from('profiles').insert({
+      //   'id': user.id,
+      //   'username': username,
+      //   'avatar_url': publicUrl,
+      // });
+    // } on StorageException catch (e) {
+    //   if (e.statusCode == '403') {
+    //     throw RegistrationException(
+    //       "$username is taken, please choose a different username",
+    //     );
+    //   }
+    //   rethrow;
     } on AuthException catch (e) {
       throw RegistrationException(e.message);
     } catch (e) {

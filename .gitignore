@@ -14,6 +14,7 @@ migrate_working_dir/
 .vscode
 .metadata
 devtools_options.yaml
+dev/
 
 # IntelliJ related
 *.iml
