@@ -3,11 +3,13 @@
 Simple insta clone I made on to get familiar with flutter iOS development.
 
 NOTES:
+
 - only iOS build was targeted and only that works.
 - setup your own supabase creds in .env file
 - some artefacts from attempts to have a username feature remain in the codebase and will be left as is for now... because I could not get them to work in the given constraints...
 
 TODOs:
+
 - [v] fix the posting feature
 - [v] render email in place of username
 - [ ] upload/share the supabase schema queries
@@ -15,20 +17,25 @@ TODOs:
 ## Screenshots
 
 ### Login
-![Login Screen](screenshots/login-screen.png)
-![Login Invalid Credentials](screenshots/login-invalid-credentials.png)
+
+<img src="screenshots/login-screen.png" alt="Login Screen" width="300"/>
+<img src="screenshots/login-invalid-credentials.png" alt="Login Invalid Credentials" width="300"/>
 
 ### Registration
-![Registration Screen](screenshots/registration-screen.png)
+
+<img src="screenshots/registration-screen.png" alt="Registration Screen" width="300"/>
 
 ### Feed
-![Feed Top](screenshots/feed-1.png)
-![Feed Bottom](screenshots/feed-2.png)
+
+<img src="screenshots/feed-1.png" alt="Feed Top" width="300"/>
+<img src="screenshots/feed-2.png" alt="Feed Bottom" width="300"/>
 
 ### Create Post
-![Create Post Empty](screenshots/create-post-empty.png)
-![Create Post Form Filled](screenshots/create-post-form-filled.png)
-![Create Post Success](screenshots/create-post-success.png)
+
+<img src="screenshots/create-post-empty.png" alt="Create Post Empty" width="300"/>
+<img src="screenshots/create-post-form-filled.png" alt="Create Post Form Filled" width="300"/>
+<img src="screenshots/create-post-success.png" alt="Create Post Success" width="300"/>
 
 ### Settings
-![Settings Logout Screen](screenshots/settings-logout-screen.png)
+
+<img src="screenshots/settings-logout-screen.png" alt="Settings Logout Screen" width="300"/>
