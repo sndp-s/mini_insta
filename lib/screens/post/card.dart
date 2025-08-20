@@ -20,18 +20,19 @@ class PostCard extends StatelessWidget {
     required this.onLikeToggle,
   });
 
+  // Shimmer constructor for placeholder loading
   const PostCard.shimmer({super.key})
-    : post = const {},
-      liked = false,
-      likeCount = 0,
-      onLikeToggle = _noop;
+      : post = const {},
+        liked = false,
+        likeCount = 0,
+        onLikeToggle = _noop;
 
-  static void _noop() {}
+  static void _noop() {} // Placeholder callback (unused)
 
   @override
   Widget build(BuildContext context) {
     if (post.isEmpty) {
-      // Shimmer placeholder
+      // Shimmer placeholder for loading
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -56,10 +57,13 @@ class PostCard extends StatelessWidget {
         ? timeago.format(createdAt, locale: 'en_short')
         : '';
 
+    final displayUser = post['user_email'] ?? 'email_placeholder'; 
+    // final displayUser = post['username'] ?? 'username_placeholder'; // optional
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        PostHeader(username: post['username'] ?? 'username_placeholder'),
+        PostHeader(username: displayUser),
         PostImage(imageUrl: post['image_url']),
         PostActions(
           liked: liked,
@@ -69,7 +73,7 @@ class PostCard extends StatelessWidget {
         ),
         if ((post['caption'] ?? '').toString().isNotEmpty)
           PostCaption(
-            username: post['username'] ?? 'username_placeholder',
+            username: displayUser,
             caption: post['caption'],
           ),
         const SizedBox(height: 12),

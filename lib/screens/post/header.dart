@@ -9,7 +9,7 @@ class PostHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListTile(
       leading: const CircleAvatar(
-        backgroundImage: NetworkImage('https://via.placeholder.com/150'),
+        backgroundImage: AssetImage('assets/avatar_placeholder.png'),
         radius: 20,
       ),
       title: Text(

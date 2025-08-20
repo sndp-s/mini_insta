@@ -23,11 +23,12 @@ class _FeedScreenState extends State<FeedScreen> {
 
   void _refreshPosts() {
     _postsFuture = _postService.fetchPosts();
+    debugPrint("posts fetched");
   }
 
   Future<void> _toggleLike(String postId) async {
     await _postService.toggleLikePost(postId: postId, userId: _userId);
-    setState(_refreshPosts);
+    setState(_refreshPosts); // triggers full feed reload on like/unlike (not live)
   }
 
   @override
@@ -38,6 +39,7 @@ class _FeedScreenState extends State<FeedScreen> {
         future: _postsFuture,
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
+            // Shimmer placeholders while loading
             return ListView.builder(
               itemCount: 5,
               itemBuilder: (context, _) => const PostCard.shimmer(),

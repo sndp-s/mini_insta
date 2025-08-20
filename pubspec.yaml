@@ -97,3 +97,4 @@ flutter:
 
   assets:
     - .env
+    - assets/avatar_placeholder.png
