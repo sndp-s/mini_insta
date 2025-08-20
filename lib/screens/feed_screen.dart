@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mini_insta/services/post_service.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:mini_insta/screens/post_card.dart';
+import 'package:mini_insta/screens/post/card.dart';
 
 class FeedScreen extends StatefulWidget {
   const FeedScreen({super.key});

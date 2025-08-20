@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:timeago/timeago.dart' as timeago;
-import 'post_header.dart';
-import 'post_image.dart';
-import 'post_actions.dart';
-import 'post_caption.dart';
+import 'header.dart';
+import 'image.dart';
+import 'actions.dart';
+import 'caption.dart';
 
 class PostCard extends StatelessWidget {
   final Map<String, dynamic> post;
